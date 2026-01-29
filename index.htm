@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tài Xỉu</title>
+</head>
+<body style="text-align:center;font-size:24px">
+<body>
+   <h2> 🎲 GAME TÀI XỈU 🎲 </h2>
+   ... các nút bấm ...
+
+   <script>
+      // 2. Phần logic Javascript nằm ở đây
+      ...
+   </script>
+</body>
+
+<h2>🎲 GAME TÀI XỈU 🎲</h2>
+
+<button onclick="chon('tai')">TÀI</button>
+<button onclick="chon('xiu')">XỈU</button>
+<br><br>
+<button onclick="lac()">LẮC</button>
+
+<p id="kq"></p>
+
+<script>
+let luaChon = "";
+
+function chon(x){
+  luaChon = x;
+}
+
+function lac(){
+  if(luaChon == ""){
+    alert("Chọn Tài hoặc Xỉu trước!");
+    return;
+  }
+  let a = Math.floor(Math.random()*6)+1;
+  let b = Math.floor(Math.random()*6)+1;
+  let c = Math.floor(Math.random()*6)+1;
+  let tong = a+b+c;
+
+  let ketQua = (tong >= 11) ? "tai" : "xiu";
+
+  document.getElementById("kq").innerHTML =
+    `🎲 ${a} - ${b} - ${c} <br> Tổng: ${tong} <br>` +
+    (ketQua == luaChon ? "✅ THẮNG" : "❌ THUA");
+}
+</script>
+
+</body>
+</html>
